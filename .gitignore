@@ -1,0 +1,33 @@
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and local workspace state
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Logs and temporary output
+*.log
+tmp/
+temp/
+.cache/
+coverage/
+
+# Dependency and build output
+node_modules/
+dist/
+build/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Archives and generated binaries
+*.zip
+*.7z
+*.rar
+*.exe

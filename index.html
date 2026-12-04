@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unwrap 30 festive Christmas wishes or draw a random holiday fortune in this private, offline-friendly celebration app.">
+  <meta name="theme-color" content="#0c201a">
+  <title>Christmas Celebration Gift Box - 30 Festive Wishes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to the gifts and wishes</a>
+
+  <!-- Falling Snow Canvas Background -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Glowing Christmas Lights Banner -->
+  <div class="christmas-lights" aria-hidden="true" id="fairyLights"></div>
+
+  <!-- Main Application Container -->
+  <div class="app-wrapper">
+    <!-- Header Section -->
+    <header class="app-header">
+      <div class="badge-pill">
+        <span class="sparkle-icon">✨</span> Festive Holiday Edition <span class="sparkle-icon">✨</span>
+      </div>
+      <h1 class="main-title">
+        <span class="sub-greeting">Warmest Holiday Wishes</span>
+        Christmas Celebration Gifts
+      </h1>
+      <p class="subtitle">
+        Unwrap <strong>30 magical gifts</strong>, each carrying a heartwarming positive wish, blessing, and spark of joy for you and your loved ones.
+      </p>
+
+      <!-- Control Toolbar -->
+      <div class="toolbar">
+        <div class="progress-box">
+          <div class="progress-info">
+            <span class="progress-label">🎁 Unwrapped Wishes:</span>
+            <span class="progress-count"><strong id="openedCount">0</strong> / 30</span>
+          </div>
+          <div class="progress-bar-track" role="progressbar" aria-label="Gifts unwrapped" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="surpriseBtn" class="btn btn-primary" type="button" title="Open a random surprise gift">
+            <span class="btn-icon" aria-hidden="true">✨</span> Surprise Me!
+          </button>
+          <button id="soundToggleBtn" class="btn btn-secondary" type="button" title="Toggle festive holiday melody" aria-pressed="false">
+            <span id="soundIcon" class="btn-icon" aria-hidden="true">🔔</span> <span id="soundText">Music: Off</span>
+          </button>
+          <button id="resetBtn" class="btn btn-outline" type="button" title="Rewrap all gifts to start fresh">
+            <span class="btn-icon" aria-hidden="true">🔄</span> Rewrap All
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Repeatable Christmas Wish Generator -->
+    <main id="mainContent">
+      <section class="wish-generator" aria-labelledby="wishGeneratorTitle">
+        <div class="wish-generator__glow" aria-hidden="true"></div>
+        <div class="wish-generator__intro">
+          <span class="wish-generator__eyebrow">A little Christmas fortune, just for you</span>
+          <h2 id="wishGeneratorTitle">Make a Christmas Wish</h2>
+          <p>Pause for a moment, think of something joyful, then let the Christmas magic choose a new wish for you.</p>
+        </div>
+
+        <div class="wish-generator__card">
+          <span class="wish-generator__ornament" id="randomWishIcon" aria-hidden="true">🌟</span>
+          <p class="wish-generator__quote" id="randomWishText" role="status" aria-live="polite" aria-atomic="true">
+            Your Christmas wish is waiting. Draw one whenever you are ready.
+          </p>
+          <div class="wish-generator__meta">
+            <span id="randomWishNumber">40 festive wishes in the deck</span>
+          </div>
+          <button id="drawWishBtn" class="btn btn-gold wish-generator__button" type="button">
+            <span class="btn-icon" aria-hidden="true">✨</span>
+            <span id="drawWishBtnText">Draw My Christmas Wish</span>
+          </button>
+          <p class="wish-generator__hint">Every draw is different until the whole collection has been enjoyed.</p>
+        </div>
+      </section>
+
+      <!-- 30 Gifts Grid -->
+      <div class="gifts-grid" id="giftsContainer" role="region" aria-label="30 Christmas Celebration Gifts">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </main>
+
+    <!-- Celebration Complete Banner (Hidden until 30/30) -->
+    <div id="allOpenedBanner" class="celebration-banner hidden" role="status">
+      <div class="banner-content">
+        <span class="big-star">🌟</span>
+        <h2>All 30 Christmas Wishes Unwrapped!</h2>
+        <p>May every single blessing, comfort, and radiant joy accompany you throughout this Christmas and brighten your entire upcoming year.</p>
+        <button id="reopenAllBtn" class="btn btn-gold" type="button">Celebrate Again with Confetti 🎉</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>🎄 Created with warmth & holiday cheer • May your days be merry and bright! ❄️</p>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript-message">JavaScript is required to unwrap gifts and draw wishes. The app still needs no internet connection.</p>
+  </noscript>
+
+  <!-- Modal for Opened Gift & Positive Wish -->
+  <div id="wishModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalWishText">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close wish dialog">&times;</button>
+      
+      <div class="modal-decor-top">
+        <span class="holly-decor">🌿 🔔 🌿</span>
+      </div>
+
+      <div class="modal-badge" id="modalGiftNumber">Gift #1</div>
+      <h2 class="modal-title" id="modalTitle">The Gift of Peace</h2>
+      
+      <div class="modal-icon-container" id="modalIconContainer">
+        <span class="modal-icon" id="modalIcon">🕊️</span>
+      </div>
+
+      <div class="modal-body">
+        <blockquote class="wish-quote" id="modalWishText">
+          May peace and serenity embrace you this festive season.
+        </blockquote>
+        <div class="affirmation-box" id="modalAffirmationBox">
+          <span class="affirmation-tag">Holiday Affirmation</span>
+          <p class="affirmation-text" id="modalAffirmation">I welcome peace, light, and harmony into my heart.</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="copyWishBtn" class="btn btn-secondary" type="button">
+          <span class="btn-icon" aria-hidden="true">📋</span> Copy Wish
+        </button>
+        <div class="nav-controls">
+          <button id="prevWishBtn" class="btn btn-icon-only" type="button" title="Previous gift (Left Arrow)" aria-label="Previous gift">◀</button>
+          <span class="nav-indicator" id="modalNavIndicator">1 / 30</span>
+          <button id="nextWishBtn" class="btn btn-icon-only" type="button" title="Next gift (Right Arrow)" aria-label="Next gift">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true">
+    <span id="toastIcon">✨</span> <span id="toastMessage">Wish copied to clipboard!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

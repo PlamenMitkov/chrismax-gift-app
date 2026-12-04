@@ -1,0 +1,1165 @@
+/* ==========================================================================
+   Christmas Celebration Gift App - Stylesheet
+   ========================================================================== */
+
+:root {
+  --font-primary: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-title: Georgia, "Times New Roman", serif;
+  --font-handwriting: "Segoe Script", "Brush Script MT", cursive;
+
+  /* Festive Palette */
+  --crimson-red: #c41e3a;
+  --deep-red: #8b0000;
+  --bright-red: #e63946;
+  --forest-green: #165b33;
+  --emerald-green: #187741;
+  --dark-pine: #0c331e;
+  --gold: #f4be41;
+  --warm-gold: #e2a829;
+  --champagne: #fae3b3;
+  --snow-white: #f8fafc;
+  --silver-glow: rgba(255, 255, 255, 0.85);
+  
+  /* Background gradients */
+  --bg-gradient: radial-gradient(circle at 50% 20%, #152c28 0%, #0d1e1c 50%, #071110 100%);
+  --card-bg: rgba(22, 42, 38, 0.72);
+  --glass-border: rgba(244, 190, 65, 0.28);
+  --glass-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--snow-white);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 3000;
+  padding: 10px 14px;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: #071110;
+  color: var(--snow-white);
+  font-weight: 700;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.noscript-message {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2000;
+  max-width: 420px;
+  padding: 14px 18px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: #11281e;
+  color: var(--snow-white);
+}
+
+/* Canvases for snow and confetti */
+#snow-canvas, #confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#confetti-canvas {
+  z-index: 1000;
+}
+
+/* ==========================================================================
+   Christmas Fairy Lights
+   ========================================================================== */
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 50;
+  padding: 0 10px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+}
+
+.light-strand-bulb {
+  width: 12px;
+  height: 18px;
+  border-radius: 50% 50% 45% 45%;
+  margin: 4px 6px;
+  display: inline-block;
+  animation-duration: 1.6s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  position: relative;
+}
+
+.light-strand-bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  width: 6px;
+  height: 4px;
+  background: #2b332b;
+  border-radius: 2px;
+}
+
+.bulb-red {
+  background: #ff3355;
+  box-shadow: 0 2px 14px #ff3355;
+  animation-name: glowRed;
+}
+.bulb-green {
+  background: #28ea7b;
+  box-shadow: 0 2px 14px #28ea7b;
+  animation-name: glowGreen;
+  animation-delay: 0.3s;
+}
+.bulb-gold {
+  background: #ffd043;
+  box-shadow: 0 2px 14px #ffd043;
+  animation-name: glowGold;
+  animation-delay: 0.6s;
+}
+.bulb-blue {
+  background: #3bb2ff;
+  box-shadow: 0 2px 14px #3bb2ff;
+  animation-name: glowBlue;
+  animation-delay: 0.9s;
+}
+
+@keyframes glowRed {
+  0% { opacity: 0.35; filter: drop-shadow(0 0 2px #ff3355); }
+  100% { opacity: 1; filter: drop-shadow(0 0 10px #ff3355); }
+}
+@keyframes glowGreen {
+  0% { opacity: 0.35; filter: drop-shadow(0 0 2px #28ea7b); }
+  100% { opacity: 1; filter: drop-shadow(0 0 10px #28ea7b); }
+}
+@keyframes glowGold {
+  0% { opacity: 0.35; filter: drop-shadow(0 0 2px #ffd043); }
+  100% { opacity: 1; filter: drop-shadow(0 0 10px #ffd043); }
+}
+@keyframes glowBlue {
+  0% { opacity: 0.35; filter: drop-shadow(0 0 2px #3bb2ff); }
+  100% { opacity: 1; filter: drop-shadow(0 0 10px #3bb2ff); }
+}
+
+/* ==========================================================================
+   App Layout & Header
+   ========================================================================== */
+.app-wrapper {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 24px 60px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.app-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  background: rgba(14, 30, 27, 0.6);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 190, 65, 0.2);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(196, 30, 58, 0.25);
+  border: 1px solid rgba(230, 57, 70, 0.5);
+  padding: 6px 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--champagne);
+  font-weight: 600;
+}
+
+.sparkle-icon {
+  animation: sparkleTwinkle 2s infinite ease-in-out;
+  display: inline-block;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+.sub-greeting {
+  display: block;
+  font-family: var(--font-handwriting);
+  font-size: 2.2rem;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: -6px;
+  text-shadow: 0 2px 10px rgba(244, 190, 65, 0.4);
+}
+
+.main-title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  color: var(--snow-white);
+  line-height: 1.15;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 30px rgba(196, 30, 58, 0.5);
+}
+
+.subtitle {
+  max-width: 720px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(248, 250, 252, 0.88);
+}
+
+.subtitle strong {
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   Toolbar & Action Buttons
+   ========================================================================== */
+.toolbar {
+  width: 100%;
+  max-width: 860px;
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.progress-box {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.progress-label {
+  color: var(--champagne);
+  font-weight: 600;
+}
+
+.progress-count {
+  color: var(--snow-white);
+}
+
+.progress-count strong {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--bright-red), var(--gold), #28ea7b);
+  border-radius: var(--radius-full);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 10px rgba(244, 190, 65, 0.6);
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-primary);
+  transition: var(--transition-smooth);
+  user-select: none;
+  text-decoration: none;
+}
+
+.btn:focus-visible,
+.modal-close:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--bright-red), var(--crimson-red));
+  color: var(--snow-white);
+  box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6);
+  background: linear-gradient(135deg, #f04e5d, #a8172f);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--snow-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.btn-outline {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--snow-white);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #ffd043, #e2a829);
+  color: #1a1a1a;
+  font-weight: 700;
+  padding: 12px 24px;
+  box-shadow: 0 4px 18px rgba(244, 190, 65, 0.45);
+}
+
+.btn-gold:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 25px rgba(244, 190, 65, 0.65);
+}
+
+.btn-icon-only {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--snow-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-icon-only:hover {
+  background: var(--gold);
+  color: #111;
+  border-color: var(--gold);
+}
+
+/* ==========================================================================
+   Make a Christmas Wish Generator
+   ========================================================================== */
+.wish-generator {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.75fr) minmax(340px, 1.25fr);
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 36px;
+  padding: clamp(28px, 5vw, 52px);
+  border: 1px solid rgba(244, 190, 65, 0.58);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(120deg, rgba(139, 0, 0, 0.48), rgba(12, 51, 30, 0.92)),
+    var(--card-bg);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.52), inset 0 0 40px rgba(244, 190, 65, 0.06);
+}
+
+.wish-generator::before,
+.wish-generator::after {
+  position: absolute;
+  z-index: -1;
+  color: rgba(244, 190, 65, 0.14);
+  font-size: 9rem;
+  line-height: 1;
+}
+
+.wish-generator::before {
+  content: "✦";
+  top: -36px;
+  left: 38%;
+}
+
+.wish-generator::after {
+  content: "❄";
+  right: -18px;
+  bottom: -35px;
+}
+
+.wish-generator__glow {
+  position: absolute;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  left: -120px;
+  bottom: -170px;
+  border-radius: 50%;
+  background: rgba(230, 57, 70, 0.28);
+  filter: blur(40px);
+}
+
+.wish-generator__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.wish-generator__eyebrow {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.wish-generator h2 {
+  color: var(--snow-white);
+  font-family: var(--font-title);
+  font-size: clamp(1.9rem, 4vw, 3.15rem);
+  line-height: 1.12;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.wish-generator__intro p {
+  max-width: 480px;
+  color: rgba(248, 250, 252, 0.82);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.wish-generator__card {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px clamp(20px, 4vw, 42px);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  background: rgba(4, 20, 15, 0.58);
+  box-shadow: inset 0 0 30px rgba(244, 190, 65, 0.05), 0 12px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.wish-generator__ornament {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(244, 190, 65, 0.65);
+  border-radius: 50%;
+  background: rgba(244, 190, 65, 0.12);
+  box-shadow: 0 0 24px rgba(244, 190, 65, 0.2);
+  font-size: 2rem;
+}
+
+.wish-generator__quote {
+  max-width: 680px;
+  color: var(--champagne);
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.wish-generator__quote.is-drawing {
+  animation: wishReveal 0.45s ease both;
+}
+
+@keyframes wishReveal {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wish-generator__meta {
+  min-height: 22px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.wish-generator__button {
+  margin-top: 20px;
+  padding: 13px 26px;
+  font-size: 1rem;
+}
+
+.wish-generator__hint {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   30 Gifts Grid & 3D Gift Box
+   ========================================================================== */
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .gifts-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.gift-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 18px 12px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  min-height: 200px;
+  outline: none;
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+.gift-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(244, 190, 65, 0.35);
+  border-color: var(--gold);
+}
+
+.gift-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-color: var(--gold);
+}
+
+/* Gift Box Component */
+.box-wrapper {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+  transition: transform 0.4s ease;
+}
+
+.gift-card:hover .box-wrapper {
+  transform: rotate(-3deg) scale(1.06);
+}
+
+/* Gift Box Visuals */
+.gift-box-visual {
+  position: relative;
+  display: block;
+  width: 76px;
+  height: 66px;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* Color variations */
+.theme-red {
+  background: linear-gradient(135deg, #d32f2f, #8b0000);
+}
+.theme-green {
+  background: linear-gradient(135deg, #1b5e20, #0a330e);
+}
+.theme-gold {
+  background: linear-gradient(135deg, #d4a017, #8c680a);
+}
+.theme-blue {
+  background: linear-gradient(135deg, #0d47a1, #062254);
+}
+.theme-purple {
+  background: linear-gradient(135deg, #6a1b9a, #38006b);
+}
+.theme-rose {
+  background: linear-gradient(135deg, #ad1457, #5c002e);
+}
+
+/* Ribbons on the Box */
+.ribbon-vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #ffd700, #ffe57f, #ffd700);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.ribbon-horizontal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 14px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #ffd700, #ffe57f, #ffd700);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+/* Silver ribbon for gold theme boxes */
+.theme-gold .ribbon-vertical,
+.theme-gold .ribbon-horizontal {
+  background: linear-gradient(90deg, #e0e0e0, #ffffff, #e0e0e0);
+}
+
+/* Bow on top */
+.box-bow {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 18px;
+  z-index: 4;
+}
+
+.bow-left, .bow-right {
+  position: absolute;
+  width: 15px;
+  height: 14px;
+  background: #ffe57f;
+  border: 1px solid #c99700;
+  border-radius: 50% 50% 10% 50%;
+  top: 0;
+}
+
+.bow-left {
+  left: 2px;
+  transform: rotate(-25deg);
+}
+
+.bow-right {
+  right: 2px;
+  transform: scaleX(-1) rotate(-25deg);
+}
+
+.bow-center {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #ffca28;
+  border-radius: 50%;
+}
+
+.theme-gold .bow-left, 
+.theme-gold .bow-right, 
+.theme-gold .bow-center {
+  background: #ffffff;
+  border-color: #bdbdbd;
+}
+
+/* Box Lid */
+.box-lid {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  right: -4px;
+  height: 16px;
+  border-radius: 6px;
+  z-index: 3;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  background: inherit;
+  transition: transform 0.4s ease;
+}
+
+/* Opened state styling */
+.gift-card.is-opened {
+  background: rgba(18, 54, 40, 0.85);
+  border-color: rgba(40, 234, 123, 0.45);
+}
+
+.gift-card.is-opened .box-lid {
+  transform: translateY(-16px) rotate(-15deg);
+}
+
+.gift-card.is-opened .box-bow {
+  transform: translateX(-55%) translateY(-14px) rotate(-15deg);
+}
+
+.opened-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #28ea7b;
+  color: #072a14;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.gift-number-tag {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--champagne);
+  letter-spacing: 0.5px;
+}
+
+.gift-preview-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 6px;
+  color: var(--snow-white);
+  line-height: 1.3;
+}
+
+.gift-card.is-opened .gift-preview-title {
+  color: #a8f5cc;
+}
+
+.gift-cta {
+  font-size: 0.78rem;
+  color: var(--gold);
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+.gift-card:hover .gift-cta {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Celebration Complete Banner
+   ========================================================================== */
+.celebration-banner {
+  background: radial-gradient(circle at center, rgba(196, 30, 58, 0.85), rgba(22, 91, 51, 0.85));
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+  animation: bannerPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bannerPop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.banner-content {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.big-star {
+  font-size: 3rem;
+  animation: starSpin 3s infinite linear;
+  display: inline-block;
+}
+
+@keyframes starSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.banner-content h2 {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+
+.banner-content p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Modal Dialog for Reading Wishes
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(4, 15, 12, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(165deg, #133328 0%, #0c201a 60%, #1a1622 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(244, 190, 65, 0.35);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 580px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 36px 30px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: modalEnter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalEnter {
+  0% { transform: scale(0.85) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--snow-white);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.modal-close:hover {
+  background: var(--bright-red);
+  transform: rotate(90deg);
+  border-color: var(--bright-red);
+}
+
+.modal-decor-top {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  letter-spacing: 4px;
+}
+
+.modal-badge {
+  background: rgba(244, 190, 65, 0.18);
+  border: 1px solid rgba(244, 190, 65, 0.45);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  color: var(--champagne);
+  margin-bottom: 12px;
+}
+
+.modal-icon-container {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 190, 65, 0.3) 0%, rgba(22, 91, 51, 0.4) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 20px rgba(244, 190, 65, 0.3);
+}
+
+.modal-icon {
+  font-size: 2.2rem;
+}
+
+.modal-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.wish-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--snow-white);
+  padding: 0 10px;
+  position: relative;
+}
+
+.affirmation-box {
+  background: rgba(0, 0, 0, 0.35);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.affirmation-tag {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.affirmation-text {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+.modal-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 18px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-indicator {
+  font-size: 0.88rem;
+  color: var(--champagne);
+  font-weight: 600;
+  min-width: 55px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Toast Notification
+   ========================================================================== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: #11281e;
+  border: 1px solid var(--gold);
+  color: var(--snow-white);
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.app-footer {
+  text-align: center;
+  padding: 24px 0 10px 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .app-wrapper {
+    padding: 48px 12px 40px 12px;
+    gap: 24px;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+  .action-buttons {
+    justify-content: center;
+  }
+  .wish-generator {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 28px 18px;
+  }
+  .wish-generator__intro {
+    align-items: center;
+    text-align: center;
+  }
+  .wish-generator__card {
+    min-height: 280px;
+    padding: 24px 16px;
+  }
+  .wish-generator__button {
+    width: 100%;
+  }
+  .gifts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .modal-card {
+    padding: 28px 18px 20px 18px;
+    max-height: calc(100dvh - 24px);
+  }
+  .wish-quote {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
