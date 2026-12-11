@@ -1,103 +1,91 @@
 # Christmas Celebration Gift App
 
-A standalone, offline-friendly holiday experience built with semantic HTML, CSS, and vanilla JavaScript. Visitors can unwrap 30 positive gifts, open a 40-wish shuffle deck, copy a favorite message, and enjoy optional browser-synthesized music and lightweight celebration effects.
+A polished, offline-friendly holiday experience built with vanilla HTML, CSS, and JavaScript. Visitors can explore 30 festive gifts, draw from a deck of 40 wishes, track their progress, and share a favorite message.
 
-## Portfolio case study
+## Why I Built It
 
-**Challenge:** Create a polished seasonal experience that feels interactive and premium without a framework, backend, asset pipeline, or network access.
+I wanted to create a complete seasonal experience that felt thoughtful and premium without relying on a framework, backend, package dependencies, or external assets.
 
-**Solution:** Combine data-driven gift rendering, persistent local state, accessible native controls, CSS artwork, and browser-native Canvas/Web Audio effects in a small static codebase.
+The result demonstrates how far browser-native technologies can go: accessible interactions, persistent state, responsive design, Canvas effects, and Web Audio synthesis in a lightweight static app.
 
-**Outcome:** A responsive, install-free demo that runs from `index.html`, works offline, retains privacy, and can be presented or deployed without environment setup.
+## Features
 
-## Portfolio highlights
+- **30 interactive gifts** with unique titles, icons, wishes, affirmations, and visual themes
+- **40-wish shuffle deck** that avoids repeating wishes within a cycle
+- **Persistent progress** saved in `localStorage`
+- **Surprise and reset controls** for quick discovery and replay
+- **Accessible gift dialogs** with keyboard navigation and focus restoration
+- **Copy-to-clipboard support** with a browser-compatible fallback
+- **Optional synthesized music** and festive Canvas-based snow and confetti
+- **Reduced-motion support** and responsive layouts for desktop and mobile
+- **No network dependencies** or build step
 
-- **30 curated gift experiences:** Each gift includes a themed box, a wish, and an affirmation.
-- **Repeatable wish generator:** A Fisher-Yates shuffled 40-card deck avoids repeats within a cycle and avoids repeating the previous cycle boundary.
-- **Persistent progress:** Valid gift state is stored locally in the visitor's browser; there is no account, backend, analytics, or data transmission.
-- **Accessible interaction:** Native gift buttons, keyboard navigation, focus-managed dialog, status announcements, visible focus states, skip navigation, and reduced-motion support.
-- **Privacy-first and offline:** No build step, package install, CDN, analytics, image, font, or audio download is required.
-- **Responsive visual design:** Festive 3D-style CSS gifts, canvas snowfall/confetti, adaptive layouts, and mobile-friendly controls.
-- **Optional sound:** Web Audio synthesis provides gift chimes and a gentle melody only after a user interaction.
+## Built With
 
-### Technical strengths demonstrated
+- Semantic HTML
+- Modern CSS
+- Vanilla JavaScript
+- Canvas API
+- Web Audio API
+- Node.js for dependency-free smoke checks
 
-- Vanilla JavaScript state and DOM rendering without runtime dependencies
-- Accessible keyboard and dialog behavior
-- Defensive browser storage and clipboard handling
-- Responsive design and `prefers-reduced-motion` support
-- Canvas animation and Web Audio synthesis without downloaded assets
-- Lightweight, framework-free project checks
+## What It Demonstrates
 
-## Run and demo
+- Building an interactive, stateful interface without frameworks
+- Using browser APIs responsibly and progressively
+- Handling persistence and invalid stored data defensively
+- Designing keyboard-accessible dialogs and controls
+- Creating visual effects with CSS and Canvas instead of downloaded assets
+- Keeping an app private and usable when internet access is unavailable
 
-No installation or local server is required.
+## Run Locally
 
-1. Download or clone the folder.
-2. Open `index.html` in a modern browser.
-3. Choose **Draw My Christmas Wish**, select any gift, or use **Surprise Me!**
+No installation or build process is required.
 
-For a local URL on Windows PowerShell, either command works without adding dependencies:
-
-```powershell
-Start-Process ".\index.html"
-```
-
-or
+Open `index.html` directly in a modern browser, or start a small local server:
 
 ```powershell
 py -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. The page also remains usable when opened directly as a local file; copy behavior may depend on the browser's clipboard permissions.
+Then visit `http://localhost:8000`.
 
-## Keyboard controls
+> A local server is recommended for the most consistent clipboard behavior.
 
-| Context | Control |
+## Keyboard Support
+
+| Action | Control |
 | --- | --- |
-| Focused gift or wish button | `Enter` or `Space` |
-| Open wish dialog | `Left Arrow` / `Right Arrow` |
-| Open wish dialog | `Escape` to close and return focus |
-| All controls | Standard `Tab` / `Shift+Tab` navigation |
+| Navigate controls | `Tab` / `Shift+Tab` |
+| Activate a gift or button | `Enter` or `Space` |
+| Navigate an open gift | `Left Arrow` / `Right Arrow` |
+| Close an open gift | `Escape` |
 
-## Architecture
+## Project Structure
 
-| File | Responsibility |
+| File | Purpose |
 | --- | --- |
-| `index.html` | Semantic app shell, toolbar, generator, gift region, dialog, progress, and live feedback. |
-| `style.css` | Responsive layout, CSS gift artwork, offline system-font palette, focus states, motion, and reduced-motion treatment. |
-| `app.js` | Gift and wish data, rendering, local persistence, dialog behavior, Web Audio, clipboard fallback, and canvas effects. |
-| `smoke-check.js` | Dependency-free checks for markup references, asset locality, data integrity, and JavaScript parsing. |
-
-The app is deliberately organized as a small static project: UI state lives in memory, unwrapped gift IDs are persisted with `localStorage`, and all visual and audio effects are generated by the browser. Invalid or stale stored IDs are ignored rather than corrupting progress.
+| `index.html` | Semantic application structure and UI controls |
+| `style.css` | Layout, gift artwork, responsive styling, and motion preferences |
+| `app.js` | Gift data, rendering, persistence, interactions, and browser effects |
+| `smoke-check.js` | Dependency-free integrity and asset checks |
 
 ## Validation
 
-Run the zero-dependency smoke check with Node.js 18 or newer:
+Run the smoke check with Node.js 18 or newer:
 
-```powershell
-node .\smoke-check.js
+```bash
+node smoke-check.js
 ```
 
-Also check JavaScript syntax directly if desired:
+The check verifies unique UI IDs, valid application references, local-only assets, 30 gift entries, 40 random wishes, reduced-motion styling, and JavaScript parsing.
 
-```powershell
-node --check .\app.js
+You can also check the script syntax directly:
+
+```bash
+node --check app.js
 ```
 
-## Browser support
+## Privacy
 
-Current desktop and mobile versions of Chrome, Edge, Firefox, and Safari are the target. The essential gift and wish experience uses widely supported JavaScript and CSS. Clipboard, Web Audio, `inert`, and canvas behavior gracefully follow each browser's support or permission model; sound is optional and visual motion is disabled when `prefers-reduced-motion` is enabled.
-
-## Screenshots
-
-<!-- Portfolio asset placeholders: add `docs/screenshots/desktop.png` (1440px) and `docs/screenshots/mobile.png` (390px) before public portfolio publication. -->
-
-No screenshots are committed yet. Capture the landing view and one opened-wish dialog in desktop and mobile layouts for the final portfolio case study.
-
-## Privacy and limitations
-
-- Progress is stored only in the current browser profile and can be removed with **Rewrap All** or browser site-data controls.
-- Copying may fall back to a legacy browser command; if the browser blocks both methods, the UI reports that the wish must be copied manually.
-- Direct-file use and browser clipboard permissions vary. Serving the folder on localhost provides the most consistent development demo.
-- Decorative snow and confetti require Canvas support; the core controls and content remain usable without those effects.
+There is no account, analytics, backend, or network request. Gift progress remains in the current browser profile and can be cleared with **Rewrap All** or by clearing the site's browser data.
